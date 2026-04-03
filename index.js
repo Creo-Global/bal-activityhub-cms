@@ -3096,7 +3096,7 @@ function populateModalWithActivityData(activityData, modalEl) {
     modalBody.appendChild(tr);
   });
 
-  /* --- 🚀 INJECT RELATED ARTICLE WIDGET --- */
+  /* --- INJECT RELATED ARTICLE WIDGET --- */
   const wrapper = document.getElementById('related-article-wrapper');
   if (wrapper) {
     // 1. Get the activity code from the data
@@ -3114,12 +3114,12 @@ function populateModalWithActivityData(activityData, modalEl) {
 
       // 3. Populate the wrapper with HTML
       wrapper.innerHTML = `
-        <div style="margin-top:20px; padding:16px; background:rgba(25,116,201,0.08); border-radius:10px; border:1px solid rgba(0,0,0,0.05); position:relative; cursor:pointer;">
-            <div style="display:flex; gap:15px; align-items:center;">
-                ${thumb ? `<img src="${thumb}" style="width:60px; height:60px; border-radius:6px; object-fit:cover;" alt="">` : ''}
-                <div style="flex:1;">
-                    <p style="margin:0 0 4px 0; font-size:14px; font-weight:700; color:#0d1b2e;">${title}</p>
-                    <span style="color:#1974c9; font-size:12px; font-weight:600;">Read Activity Guide →</span>
+        <div class="related-bah-article" id="relatedBahArticle" >
+            <div class="related-bah-article-item">
+                ${thumb ? `<img src="${thumb}" alt="${title}">` : ''}
+                <div class="related-article-name">
+                    <p>${title}</p>
+                    <span>Read Activity Guide →</span>
                 </div>
             </div>
             <button onclick="fetchActivityHubContent('${slug}')" style="position:absolute; inset:0; width:100%; height:100%; background:transparent; border:none; cursor:pointer; z-index:10;"></button>
